@@ -35,40 +35,44 @@ El hecho de usar casos de usos, permite que no haya servicios genéricos que cre
 # **Tablas**
 
 ## **User**
-IdUser: Id autoincremental
+IdUser: Id autoincremental  
 Username: Nombre del usuario creado
 
 ## **Tweet**
-IdTweet: Id autoincremental
-UserId: Id del usuario que creó el Tweet
-TweetMessage: Mensaje del Tweet que se creó
+IdTweet: Id autoincremental  
+UserId: Id del usuario que creó el Tweet  
+TweetMessage: Mensaje del Tweet que se creó  
 TweetPosted: Fecha y hora que se creó el tweet
 
 ## **Following**
-UserId: Id del usuario actual que empieza a seguir a UserToFollowId
+UserId: Id del usuario actual que empieza a seguir a UserToFollowId  
 UserToFollowId: Id del usuario que lo empezaron a seguir
 
 
 # **Endpoints**
 
-POST User (username): Se crea un usuario con el nombre dado.
+**POST** User (username): Se crea un usuario con el nombre dado.
 
-POST PublishTweet (userId, tweetMessage) : Se publica un tweet para el usuario dado.
+**POST** PublishTweet (userId, tweetMessage) : Se publica un tweet para el usuario dado.
 
-POST FollowUser (userId, userToFollowId): Dado un usuario, se empieza a seguir al usuario userToFollowId.
+**POST** FollowUser (userId, userToFollowId): Dado un usuario, se empieza a seguir al usuario userToFollowId.
 
-GET TimelineByUserId (userId): Se obtiene la lista de tweets ordenados cronológicamente para el usuario dado.
+**GET** TimelineByUserId (userId): Se obtiene la lista de tweets ordenados cronológicamente para el usuario dado.
 
 
 # **Como ejecutar la imágen de PostgreSQL**
-
+```
 docker pull postgres
+```
+
 ![uala1](https://github.com/user-attachments/assets/5e4dbdf3-19a6-4d0f-b57a-212cab01e7a2)
 
 
 Con el comando anterior, se descarga la imágen de docker para PostgreSQL.
-
+```
 docker run -d --name postgresDB -p 5432:5432 -e POSTGRES_PASSWORD=uala123 postgres
+```
+
 ![uala2](https://github.com/user-attachments/assets/2b8cb37b-f1ed-46b9-908e-aca44cee0da6)
 
 
@@ -76,17 +80,19 @@ Se genera el contenedor para PostgreSQL y queda corriendo para poder usarse.
 
 
 # **Migrations**
-La base de datos se genera a través de Migrations. Se define el modelo en el OnModelCreating del TwitterDbContext y a partir de eso, se generan unos scripts que lo que hacen es crear la base de datos cuando se levanta la aplicación. Si la base de datos ya se encuentra creada, entonces no se ejecutan los scripts de Migrations. Los scripts se guardan en TwitterUala -> Migrations:
+La base de datos se genera a través de Migrations. Se define el modelo en el OnModelCreating del TwitterDbContext y a partir de eso, se generan unos scripts que lo que hacen es crear la base de datos cuando se levanta la aplicación. Si la base de datos ya se encuentra creada, entonces no se ejecutan los scripts de Migrations. Los scripts se guardan en TwitterUala -> Migrations:  
 ![uala3](https://github.com/user-attachments/assets/93c88168-316c-41a0-92a3-e8f77e9db92b)
 
 
 Para generar los scripts de Migrations para crear la base de datos, primero se debe eliminar la carpeta Migrations del proyecto TwitterUala y luego se debe ejecutar el siguiente comando en Package Manager Console:
+```
 Add-Migration InitialCreate
+```
 
-Cada vez que se quiera volver a generar una nuevo modelo, se debe primero eliminar la carpeta Migrations y luego eliminar la base de datos twitter_uala, para que Migrations detecte que no está la base creada y ejecute los scripts nuevamente.
-Eliminar la carpeta Migrations
-Eliminar la base de datos twitter_uala
-Ejecutar el comando Add-Migration InitialCreate en el Package Manager Console
+Cada vez que se quiera volver a generar una nuevo modelo, se debe primero eliminar la carpeta Migrations y luego eliminar la base de datos twitter_uala, para que Migrations detecte que no está la base creada y ejecute los scripts nuevamente.  
+1. Eliminar la carpeta Migrations  
+2. Eliminar la base de datos twitter_uala  
+3. Ejecutar el comando Add-Migration InitialCreate en el Package Manager Console
 
 
 # **Ejecutar los tests**
