@@ -40,7 +40,7 @@ Username: Nombre del usuario creado
 
 ## **Tweet**
 IdTweet: Id autoincremental  
-UserId: Id del usuario que creó el Tweet  
+UserTweet: Id del usuario que creó el Tweet  
 TweetMessage: Mensaje del Tweet que se creó  
 TweetPosted: Fecha y hora que se creó el tweet
 
@@ -53,7 +53,7 @@ UserToFollowId: Id del usuario que lo empezaron a seguir
 
 **POST** User (username): Se crea un usuario con el nombre dado.
 
-**POST** PublishTweet (userId, tweetMessage) : Se publica un tweet para el usuario dado.
+**POST** PublishTweet (userTweet, tweetMessage) : Se publica un tweet para el usuario dado.
 
 **POST** FollowUser (userId, userToFollowId): Dado un usuario, se empieza a seguir al usuario userToFollowId.
 
