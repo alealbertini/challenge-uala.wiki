@@ -22,7 +22,7 @@ Es la capa donde se encuentran los casos de usos y las interfaces. En contracts 
 Acá se encuentran las entidades que son el modelo que mapea con la base de datos. 
 
 ## **Test**
-Tests integrales y unitarios. Hay una clase test por cada caso de uso y en donde se encuentran todos los tests para cada uno de los servicios.
+Tests integrales y unitarios. Hay una clase test por cada caso de uso y en donde se encuentran todos los tests para cada uno de los servicios. Para testear todos los casos de prueba, se utilizó la librería Entity Framework Core In Memory.
 
 
 # **Arquitectura Clean Architecture**
